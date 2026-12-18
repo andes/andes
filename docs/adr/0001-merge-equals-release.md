@@ -11,12 +11,13 @@ Los releases de `api` y `app` corrían por cron semanal (miércoles). Muchos tí
 ## Decision
 
 1. **Merge a `master` = release.** Cada merge que aporte un conventional commit (`feat` / `fix` / breaking) genera tag, GitHub Release e imagen Docker (o publicación npm en librerías). El deploy a producción sigue en **días definidos por el equipo**; no es automático con el merge.
-2. **Títulos de PR con conventional commits.** El squash merge usa el **título del PR** como mensaje. Formato: `<tipo>(<módulo>): <asunto>`. Tipos: `feat`, `fix`, `perf`, `refactor`, `chore`, `docs`, `style`, `test`, `build`, `ci`, `revert`.
-3. **1 approve** requerido. El **creador del PR es responsable de mergearlo** cuando CI + approve estén verdes.
-4. **Checks obligatorios:** `pr-title` y `build` (en `api` y `app`). CODEOWNERS se revisa con el equipo (alcance por rutas críticas).
-5. **US terminada** cuando el cambio está en producción y no fue rollbackeado.
-6. **Soporte:** el día anterior al deploy se envía al equipo de soporte la lista de cambios que entran.
-7. **ADRs** viven en este repo (`docs/adr/`). Los PRs incluyen o linkean ADR cuando el cambio lo requiere.
+2. **Solo Squash and merge.** Merge commit y Rebase merge deshabilitados. El squash usa el **título del PR** (`PR_TITLE`) como mensaje — no el commit de la rama.
+3. **Títulos de PR con conventional commits.** Formato: `<tipo>(<módulo>): <asunto>`. Tipos: `feat`, `fix`, `perf`, `refactor`, `chore`, `docs`, `style`, `test`, `build`, `ci`, `revert`.
+4. **1 approve** requerido. El **creador del PR es responsable de mergearlo** (squash) cuando CI + approve estén verdes.
+5. **Checks obligatorios:** `pr-title` y `build` (en `api` y `app`). CODEOWNERS se revisa con el equipo (alcance por rutas críticas).
+6. **US terminada** cuando el cambio está en producción y no fue rollbackeado.
+7. **Soporte:** el día anterior al deploy se envía al equipo de soporte la lista de cambios que entran.
+8. **ADRs** viven en este repo (`docs/adr/`). Los PRs incluyen o linkean ADR cuando el cambio lo requiere.
 
 ## Consequences
 
